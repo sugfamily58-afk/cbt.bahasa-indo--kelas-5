@@ -55,15 +55,6 @@ pg.forEach((s,i)=>{
  if(i===9){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 10 dan 11!</b><p>Sampah plastik sangat berbahaya bagi lingkungan. Sampah plastik sulit membusuk di dalam tanah. Jika dibuang ke sungai, sampah plastik dapat menyumbat aliran air dan menyebabkan banjir. Kita harus mengurangi penggunaan kantong plastik.</p></div>`; }
  html+=`<div class="card"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</button>`).join("")+`</div>`;
 });
-html+=`<div class="card"><b>BAGIAN II - ISIAN SINGKAT</b>`;
-isian.forEach((s,i)=>{ html+=`<p>${s.q}</p><input id="isian${i}" placeholder="Ketik jawaban...">`;});
-html+=`</div><div class="card"><b>BAGIAN III - URAIAN (Dinilai Guru)</b>
-<p>1. Buatlah satu contoh kalimat yang menggunakan majas hiperbola!</p><textarea id="uraian0"></textarea>
-<p>2. Tuliskan 3 (tiga) bagian utama yang biasanya ada dalam struktur teks prosedur!</p><textarea id="uraian1"></textarea>
-<p>3. Jelaskan perbedaan makna kata bintang pada dua kalimat berikut:<br>a) Malam ini langit cerah sehingga banyak bintang terlihat.<br>b) Riko menjadi bintang lapangan saat pertandingan sepak bola kemarin.</p><textarea id="uraian2"></textarea>
-<p>4. Sebutkan 4 (empat) unsur yang terdapat dalam surat pribadi!</p><textarea id="uraian3"></textarea>
-<p>5. Tuliskan 3 (tiga) hal yang harus ditulis dalam laporan hasil wawancara!</p><textarea id="uraian4"></textarea></div>`;
-document.getElementById("soal").innerHTML=html;
 let grid=""; for(let i=0;i<30;i++) grid+=`<button id="g${i}" onclick="document.getElementById('soal').children[${i}].scrollIntoView()">${i+1}</button>`; document.getElementById("grid").innerHTML=grid;
 function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
 let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
