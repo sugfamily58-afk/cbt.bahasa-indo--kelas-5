@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CBT Bahasa Indonesia Kelas 5</title>
-<style>body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px} .top{background:#1e3a8a;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between} .card{background:#fff;padding:18px;border-radius:16px;margin-top:14px} .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff;font-size:16px} .opt.sel{background:#dbeafe;border-color:#2563eb} input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px} button{background:#16a34a;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%} #hasil{font-size:22px;font-weight:bold;text-align:center;padding:20px} .grid{display:flex;flex-wrap:wrap;gap:8px} .grid button{width:48px;padding:10px;background:#eee;color:#000} .grid button.done{background:#22c55e;color:#fff}</style>
+<style>body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px;color:#222;color-scheme:light} .top{background:#1e3a8a;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between} .card{background:#fff;padding:18px;border-radius:16px;margin-top:14px;color:#222} .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff;color:#222 !important;font-size:16px} .opt.sel{background:#dbeafe;border-color:#2563eb;color:#1e40af !important} input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;color:#222;background:#fff} button{background:#16a34a;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%} #hasil{font-size:22px;font-weight:bold;text-align:center;padding:20px;color:#222} .grid{display:flex;flex-wrap:wrap;gap:8px} .grid button{width:48px;padding:10px;background:#eee;color:#000} .grid button.done{background:#22c55e;color:#fff}</style>
 </head><body>
 <div class="top"><b>CBT - BAHASA INDONESIA KELAS 5 SD</b><span id="timer">60:00</span></div>
 <div class="card">Nama: <input id="nama" placeholder="Tulis namamu..."> Kelas: <input id="kelas" placeholder="Contoh: V-A"></div>
@@ -9,7 +9,7 @@
 <div id="soal"></div>
 <div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button><div id="hasil"></div></div>
 <script>
-.opt { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 2px solid #ddd; border-radius: 12px; background: #fff; color: #222; font-size: 16px; cursor: pointer; }
+const pg=[
 {q:"Daun-daun kelapa itu melambai-lambai tertiup angin pantai. Majasnya?",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1},
 {q:"Suara tangisan adik menggelegar hingga membelah langit. Majasnya?",o:["hiperbola","personifikasi","metafora","perbandingan"],k:0},
 {q:"Raja siang mulai bersinar terang. Raja siang termasuk majas?",o:["personifikasi","hiperbola","metafora","sindiran"],k:2},
