@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CBT Bahasa Indonesia Kelas 5</title>
-<style>body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px;color:#222;color-scheme:light} .top{background:#1e3a8a;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between} .card{background:#fff;padding:18px;border-radius:16px;margin-top:14px;color:#222} .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff;color:#222 !important;font-size:16px} .opt.sel{background:#dbeafe;border-color:#2563eb;color:#1e40af !important} input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;color:#222;background:#fff} button{background:#16a34a;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%} #hasil{font-size:22px;font-weight:bold;text-align:center;padding:20px;color:#222} .grid{display:flex;flex-wrap:wrap;gap:8px} .grid button{width:48px;padding:10px;background:#eee;color:#000} .grid button.done{background:#22c55e;color:#fff}</style>
+<style>body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px} .top{background:#1e3a8a;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between} .card{background:#fff;padding:18px;border-radius:16px;margin-top:14px} .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff;font-size:16px} .opt.sel{background:#dbeafe;border-color:#2563eb} input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px} button{background:#16a34a;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%} #hasil{font-size:22px;font-weight:bold;text-align:center;padding:20px} .grid{display:flex;flex-wrap:wrap;gap:8px} .grid button{width:48px;padding:10px;background:#eee;color:#000} .grid button.done{background:#22c55e;color:#fff}</style>
 </head><body>
 <div class="top"><b>CBT - BAHASA INDONESIA KELAS 5 SD</b><span id="timer">60:00</span></div>
 <div class="card">Nama: <input id="nama" placeholder="Tulis namamu..."> Kelas: <input id="kelas" placeholder="Contoh: V-A"></div>
@@ -10,41 +10,60 @@
 <div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button><div id="hasil"></div></div>
 <script>
 const pg=[
-{q:"“Daun-daun kelapa itu melambai-lambai tertiup angin pantai.” Kalimat tersebut menggunakan majas ....",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1},
-{q:"“Suara tangisan adik menggelegar hingga membelah langit.” Jenis majas pada kalimat di atas adalah ....",o:["hiperbola","metafora","personifikasi","perbandingan"],k:0},
-{q:"“Raja siang mulai bersinar terang di pagi hari.” Kata raja siang (artinya matahari) pada kalimat di atas termasuk majas ....",o:["personifikasi","hiperbola","metafora","sindiran"],k:2},
-{q:"“Alarm di kamarku berteriak membangunkanku setiap pagi.” Majas yang digunakan dalam kalimat tersebut adalah ....",o:["metafora","hiperbola","personifikasi","ironi"],k:2},
-{q:"Contoh kalimat yang menggunakan majas hiperbola (melebih-lebihkan) adalah ....",o:["Bunga mawar di taman tersenyum menyambut pagi.","Tubuhnya kurus kering tinggal tulang berbalut kulit.","Rina adalah bintang kelas di sekolah kami.","Ombak laut berkejar-kejaran menuju pantai."],k:1},
-{q:"Contoh kalimat yang menggunakan majas metafora adalah ....",o:["Hujan turun sangat deras membasahi bumi.","Pena itu menari-nari di atas buku tulis.","Dodi dijuluki kutu buku karena sangat rajin membaca.","Air matanya mengalir menganak sungai."],k:2},
-{q:"Kalimat di bawah ini yang menggunakan majas personifikasi adalah ....",o:["Angin malam berbisik lembut di telingaku.","Harga cabai sekarang meroket tinggi sampai ke langit.","Dewi malam menerangi jalanan yang gelap gulita.","Ayah membanting tulang demi keluarga."],k:0},
-{q:"Ide pokok paragraf tersebut terdapat pada kalimat nomor ....",o:["(1)","(2)","(3)","(4)"],k:0},
-{q:"Salah satu ide pendukung dalam paragraf di atas adalah ....",o:["Bersepeda adalah olahraga yang mahal.","Bersepeda membuat otot kaki menjadi lebih kuat.","Semua anak wajib memiliki sepeda baru.","Bersepeda hanya boleh dilakukan di pagi hari."],k:1},
-{q:"Ide pokok dari paragraf di atas adalah ....",o:["cara mendaur ulang sampah plastik","penyebab terjadinya banjir di sungai","sampah plastik sangat berbahaya bagi lingkungan","jenis-jenis kantong plastik"],k:2},
-{q:"Berikut ini yang bukan merupakan ide pendukung dari paragraf di atas adalah ....",o:["Sampah plastik sulit membusuk di tanah.","Sampah plastik di sungai dapat menyebabkan banjir.","Sampah plastik bisa dijual dengan harga sangat mahal.","Kita harus mengurangi penggunaan kantong plastik."],k:2},
-{q:"“Meskipun menjadi juara kelas, Siti tetap rendah hati kepada teman-temannya.” Arti ungkapan (idiom) rendah hati adalah ....",o:["tidak sombong","mudah sedih","pemalu","suka menolong"],k:0},
-{q:"“Ayah selalu banting tulang bekerja untuk membiayai sekolahku.” Makna ungkapan banting tulang adalah ....",o:["berolahraga keras","bekerja keras","sering sakit","mudah menyerah"],k:1},
-{q:"“Paman pulang dari Bandung membawa banyak buah tangan.” Kata buah tangan artinya ....",o:["buah-buahan segar","kerajinan tangan","oleh-oleh","mainan anak"],k:2},
-{q:"“Siswa kelas 5 melakukan kegiatan reboisasi di bukit yang gundul.” Arti kosakata reboisasi adalah ....",o:["penebangan pohon di hutan","penanaman kembali hutan yang gundul","penyiraman tanaman di taman","pembersihan sampah di sungai"],k:1},
-{q:"“Petani membuat saluran irigasi agar sawah tidak kekeringan.” Makna kata irigasi adalah ....",o:["pengairan sawah","pemupukan padi","pembasmian hama","pemanenan hasil kebun"],k:0},
-{q:"Manakah kalimat di bawah ini yang menggunakan kata bermakna denotasi (makna sebenarnya)?",o:["Adik memetik bunga mawar di halaman rumah.","Lani menjadi bunga desa karena wajahnya yang cantik.","Kakak adalah tangan kanan ayah di toko.","Pencuri itu akhirnya dibawa ke meja hijau."],k:0},
-{q:"Kalimat berikut yang memiliki kata bermakna konotasi (makna kiasan) adalah ....",o:["Ibu membeli kambing hitam untuk acara syukuran.","Andi sering dijadikan kambing hitam saat temannya berbuat salah.","Kucing itu tidur di atas kursi kayu.","Adik makan buah apel yang manis."],k:1},
-{q:"Perhatikan dua kalimat berikut! (1) Tangan kanan Budi sakit karena terjatuh dari sepeda. (2) Pak RT mempercayakan tugas itu kepada tangan kanannya. Pernyataan yang benar adalah ....",o:["Kalimat (1) bermakna konotasi, kalimat (2) bermakna denotasi.","Kalimat (1) bermakna denotasi, kalimat (2) bermakna konotasi.","Kedua kalimat bermakna denotasi.","Kedua kalimat bermakna konotasi."],k:1},
-{q:"Teks yang berisi langkah-langkah atau cara membuat sesuatu secara berurutan disebut ....",o:["teks cerita","teks prosedur","teks pantun","teks pengumuman"],k:1},
-{q:"Perhatikan langkah membuat teh manis berikut! (1) Masukkan gula pasir dan teh celup ke dalam gelas. (2) Aduk hingga gula larut dan air berubah warna. (3) Siapkan gelas dan air panas. (4) Tuangkan air panas ke dalam gelas. Urutan langkah membuat teh manis yang benar adalah ....",o:["(3) - (1) - (4) - (2)","(3) - (4) - (1) - (2)","(1) - (3) - (4) - (2)","(1) - (2) - (3) - (4)"],k:0},
-{q:"Kata kerja yang sering dipakai pada langkah-langkah teks prosedur adalah kata perintah, seperti ....",o:["melihat, mendengar, membaca","potonglah, masukkan, aduklah","berlari, melompat, tidur","indah, cantik, bersih"],k:1},
-{q:"Bagian awal teks prosedur yang berisi daftar benda atau makanan yang diperlukan disebut ....",o:["tujuan","langkah-langkah","alat dan bahan","penutup"],k:2},
-{q:"Perhatikan penggalan surat berikut! “Halo, Raka! Apa kabar? Semoga kamu dan keluarga di Surabaya selalu sehat, ya.” Penggalan surat pribadi tersebut adalah bagian ....",o:["alamat surat","salam dan kalimat pembuka","isi surat","penutup surat"],k:1},
-{q:"Bahasa yang digunakan dalam surat pribadi kepada teman atau sahabat sebaiknya ....",o:["sangat kaku dan resmi","sopan, santai, dan akrab","menggunakan bahasa asing","singkat seperti telegram"],k:1},
-{q:"“Sekian dulu surat dariku, ya. Kutunggu balasan darimu. Sampai jumpa!” Bagian surat pribadi di atas disebut ....",o:["kepala surat","pembuka surat","isi surat","penutup surat"],k:3},
-{q:"Orang yang mengajukan pertanyaan saat kegiatan wawancara disebut ....",o:["narasumber","pewawancara","pembaca berita","penulis"],k:1},
-{q:"Orang yang memberikan informasi atau menjawab pertanyaan saat wawancara disebut ....",o:["narasumber","pewawancara","penonton","ketua kelas"],k:0},
-{q:"Hal pertama yang harus disiapkan sebelum melakukan wawancara adalah ....",o:["menulis laporan hasil wawancara","menentukan tema dan membuat daftar pertanyaan","berpamitan kepada narasumber","merekam suara narasumber"],k:1},
-{q:"Berikut ini yang tidak termasuk dalam laporan hasil wawancara adalah ....",o:["nama narasumber dan pewawancara","waktu dan tempat wawancara","daftar makanan kesukaan pewawancara","daftar pertanyaan dan jawaban narasumber"],k:2},
+{q:"Daun-daun kelapa itu melambai-lambai tertiup angin pantai. Majasnya?",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1},
+{q:"Suara tangisan adik menggelegar hingga membelah langit. Majasnya?",o:["hiperbola","personifikasi","metafora","perbandingan"],k:0},
+{q:"Raja siang mulai bersinar terang. Raja siang termasuk majas?",o:["personifikasi","hiperbola","metafora","sindiran"],k:2},
+{q:"Alarm di kamarku berteriak membangunkanku. Majasnya?",o:["metafora","hiperbola","personifikasi","ironi"],k:2},
+{q:"Contoh majas hiperbola adalah?",o:["Bunga mawar tersenyum","Tubuhnya kurus tinggal tulang berbalut kulit","Rina adalah bintang kelas","Ombak berkejar-kejaran"],k:1},
+{q:"Contoh majas metafora adalah?",o:["Hujan turun deras","Pena menari-nari","Dodi dijuluki kutu buku","Air mata mengalir"],k:2},
+{q:"Kalimat personifikasi adalah?",o:["Angin malam berbisik lembut","Harga cabai meroket ke langit","Dewi malam menerangi jalan","Ayah banting tulang"],k:0},
+{q:"Paragraf bersepeda: Ide pokok ada di kalimat?",o:["(1)","(2)","(3)","(4)"],k:0},
+{q:"Ide pendukung paragraf bersepeda adalah?",o:["Sepeda itu mahal","Bersepeda membuat otot kaki kuat","Semua wajib punya sepeda baru","Hanya boleh pagi hari"],k:1},
+{q:"Ide pokok paragraf sampah plastik adalah?",o:["Cara daur ulang","Penyebab banjir","Sampah plastik berbahaya bagi lingkungan","Jenis kantong plastik"],k:2},
+{q:"Yang BUKAN ide pendukung sampah plastik?",o:["Sulit membusuk","Bisa sebabkan banjir","Bisa dijual sangat mahal","Kurangi kantong plastik"],k:2},
+{q:"Arti rendah hati adalah?",o:["tidak sombong","mudah sedih","pemalu","suka menolong"],k:0},
+{q:"Arti banting tulang adalah?",o:["berolahraga keras","bekerja keras","sering sakit","mudah menyerah"],k:1},
+{q:"Arti buah tangan adalah?",o:["buah segar","kerajinan tangan","oleh-oleh","mainan anak"],k:2},
+{q:"Arti reboisasi adalah?",o:["penebangan hutan","penanaman kembali hutan gundul","menyiram tanaman","bersihkan sampah"],k:1},
+{q:"Makna irigasi adalah?",o:["pengairan sawah","pembasmian hama","pemupukan padi","panen kebun"],k:0},
+{q:"Kalimat denotasi adalah?",o:["Adik memetik bunga mawar","Lani bunga desa","Kakak tangan kanan ayah","Pencuri dibawa ke meja hijau"],k:0},
+{q:"Kalimat konotasi adalah?",o:["Ibu beli kambing hitam syukuran","Andi dijadikan kambing hitam","Kucing tidur di kursi","Adik makan apel manis"],k:1},
+{q:"Tangan kanan Budi sakit (1), tangan kanan RT (2). Benar?",o:["(1) konotasi, (2) denotasi","(1) denotasi, (2) konotasi","Keduanya denotasi","Keduanya konotasi"],k:1},
+{q:"Teks langkah-langkah membuat sesuatu disebut?",o:["teks cerita","teks prosedur","teks pantun","teks pengumuman"],k:1},
+{q:"Urutan membuat teh manis yang benar?",o:["(3)-(1)-(4)-(2)","(3)-(4)-(1)-(2)","(1)-(3)-(4)-(2)","(1)-(2)-(3)-(4)"],k:0},
+{q:"Kata kerja perintah teks prosedur?",o:["melihat, mendengar","potonglah, masukkan, aduklah","berlari, melompat","indah, cantik"],k:1},
+{q:"Bagian awal teks prosedur berisi daftar benda disebut?",o:["tujuan","langkah-langkah","alat dan bahan","penutup"],k:2},
+{q:"Halo Raka! Apa kabar? ... Bagian surat ini?",o:["alamat surat","salam dan pembuka","isi surat","penutup"],k:1},
+{q:"Bahasa surat pribadi sebaiknya?",o:["sangat kaku","sopan, santai, akrab","bahasa asing","singkat seperti telegram"],k:1},
+{q:"Sekian dulu surat dariku... Bagian surat?",o:["kepala surat","pembuka","isi","penutup"],k:3},
+{q:"Orang yang mengajukan pertanyaan saat wawancara?",o:["narasumber","pewawancara","pembaca berita","penulis"],k:1},
+{q:"Orang yang memberi informasi saat wawancara?",o:["narasumber","penonton","pewawancara","ketua kelas"],k:0},
+{q:"Hal pertama sebelum wawancara?",o:["menulis laporan","menentukan tema & daftar pertanyaan","berpamitan","merekam suara"],k:1},
+{q:"Yang TIDAK termasuk laporan wawancara?",o:["nama narasumber","waktu & tempat","daftar makanan kesukaan pewawancara","daftar pertanyaan & jawaban"],k:2},
 ];
 const isian=[
-{a:"personifikasi",q:"1. Majas yang mengumpamakan benda mati seolah-olah dapat bertingkah laku seperti manusia disebut majas ..."},
-{a:"ide pokok",q:"2. Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut ..."},
-{a:"suka menolong",q:"3. “Ani anak yang ringan tangan, ia selalu membantu ibu menyapu rumah.” Arti ungkapan ringan tangan adalah ..."},
-{a:"denotasi",q:"4. Makna kata yang sesuai dengan arti sebenarnya dan tidak mengandung kiasan disebut makna ..."},
-{a:"narasumber",q:"5. Orang yang memberikan informasi atau menjawab pertanyaan saat kegiatan wawancara disebut ..."},
+{a:"personifikasi",q:"1. Majas benda mati seperti manusia disebut?"},
+{a:"ide pokok",q:"2. Gagasan utama paragraf disebut?"},
+{a:"suka menolong",q:"3. Arti ringan tangan? (suka menolong / rajin membantu)"},
+{a:"denotasi",q:"4. Makna sebenarnya tanpa kiasan disebut?"},
+{a:"narasumber",q:"5. Orang yang menjawab pertanyaan wawancara disebut?"},
 ];
+let jawab=new Array(30).fill(-1);
+let html="";
+pg.forEach((s,i)=>{
+ html+=`<div class="card"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</button>`).join("")+`</div>`;
+});
+html+=`<div class="card"><b>BAGIAN II - ISIAN SINGKAT</b>`;
+isian.forEach((s,i)=>{ html+=`<p>${s.q}</p><input id="isian${i}" placeholder="Ketik jawaban...">`;});
+html+=`</div><div class="card"><b>BAGIAN III - URAIAN (Dinilai Guru)</b>
+<p>1. Buat 1 kalimat hiperbola!</p><textarea id="uraian0"></textarea>
+<p>2. Tulis 3 bagian utama teks prosedur!</p><textarea id="uraian1"></textarea>
+<p>3. Jelaskan beda bintang: (a) bintang di langit, (b) bintang lapangan!</p><textarea id="uraian2"></textarea>
+<p>4. Sebutkan 4 unsur surat pribadi!</p><textarea id="uraian3"></textarea>
+<p>5. Tulis 3 hal dalam laporan wawancara!</p><textarea id="uraian4"></textarea></div>`;
+document.getElementById("soal").innerHTML=html;
+let grid=""; for(let i=0;i<30;i++) grid+=`<button id="g${i}" onclick="document.getElementById('soal').children[${i}].scrollIntoView()">${i+1}</button>`; document.getElementById("grid").innerHTML=grid;
+function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
+let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
+function kumpul(){ let benar=0; pg.forEach((s,i)=>{ if(jawab[i]==s.k) benar++; }); let benarIsian=0; isian.forEach((s,i)=>{ let v=document.getElementById("isian"+i).value.toLowerCase(); if(v.includes(s.a)) benarIsian++; }); let nilaiPG=Math.round(benar/30*100); let totalBenar=benar+benarIsian; document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benar}/30 (Nilai: ${nilaiPG})<br>Isian Benar: ${benarIsian}/5<br>Total Benar PG+Isian: ${totalBenar}/35<br>Uraian: Menunggu dinilai guru<br><br>Simpan screenshot ini untuk guru ya!`; window.scrollTo(0,document.body.scrollHeight); }
+</script></body></html>
