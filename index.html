@@ -1,187 +1,69 @@
-
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CBT Bahasa Indonesia Kelas 5</title>
-<style>
-    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 16px; color: #333; }
-    .top { background: #1e3a8a; color: #fff; padding: 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
-    .card { background: #fff; padding: 18px; border-radius: 16px; margin-top: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-    .opt { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 2px solid #ddd; border-radius: 12px; background: #fff; font-size: 16px; cursor: pointer; transition: all 0.2s; }
-    .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
-    .opt.sel { background: #dbeafe; border-color: #2563eb; color: #1e40af; font-weight: bold; }
-    input { width: 100%; padding: 10px 12px; border: 2px solid #ddd; border-radius: 10px; margin: 6px 0; font-size: 16px; box-sizing: border-box; }
-    button.submit-btn { background: #16a34a; color: #fff; border: 0; padding: 14px 20px; border-radius: 12px; font-size: 18px; width: 100%; cursor: pointer; font-weight: bold; }
-    button.submit-btn:hover { background: #15803d; }
-    #hasil { font-size: 20px; font-weight: bold; text-align: center; margin-top: 15px; }
-    .grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .grid button { width: 42px; height: 42px; padding: 0; border: 2px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font-size: 14px; font-weight: bold; cursor: pointer; }
-    .grid button.done { background: #22c55e; color: #fff; border-color: #16a34a; }
-    .grid button.active { border-color: #2563eb; background: #eff6ff; }
-    .nav-container { display: flex; justify-content: space-between; margin-top: 15px; gap: 10px; }
-    .nav-btn { flex: 1; padding: 10px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: bold; }
-    .nav-btn:hover { background: #2563eb; }
-    .nav-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .soal-text { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #1e293b; }
-</style>
-</head>
-<body>
-
-<div class="top">
-    <span>CBT - BAHASA INDONESIA KELAS 5 SD</span>
-    <span id="timer">60:00</span>
-</div>
-
-<div class="card">
-    <label>Nama Lengkap:</label>
-    <input id="nama" placeholder="Tulis namamu...">
-    <label>Kelas:</label>
-    <input id="kelas" placeholder="Contoh: V-A">
-</div>
-
-<div class="card">
-    <b>DAFTAR NOMOR SOAL</b>
-    <div class="grid" id="grid"></div>
-</div>
-
-<div class="card" id="kotak-soal">
-    <div id="soal"></div>
-    <div class="nav-container">
-        <button class="nav-btn" id="prev-btn" onclick="ubahSoal(-1)">Soal Sebelumnya</button>
-        <button class="nav-btn" id="next-btn" onclick="ubahSoal(1)">Soal Berikutnya</button>
-    </div>
-</div>
-
-<div class="card">
-    <button class="submit-btn" onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button>
-    <div id="hasil"></div>
-</div>
-
+<style>body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px} .top{background:#1e3a8a;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between} .card{background:#fff;padding:18px;border-radius:16px;margin-top:14px} .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff;font-size:16px} .opt.sel{background:#dbeafe;border-color:#2563eb} input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px} button{background:#16a34a;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%} #hasil{font-size:22px;font-weight:bold;text-align:center;padding:20px} .grid{display:flex;flex-wrap:wrap;gap:8px} .grid button{width:48px;padding:10px;background:#eee;color:#000} .grid button.done{background:#22c55e;color:#fff}</style>
+</head><body>
+<div class="top"><b>CBT - BAHASA INDONESIA KELAS 5 SD</b><span id="timer">60:00</span></div>
+<div class="card">Nama: <input id="nama" placeholder="Tulis namamu..."> Kelas: <input id="kelas" placeholder="Contoh: V-A"></div>
+<div class="card"><b>DAFTAR SOAL</b><div class="grid" id="grid"></div></div>
+<div id="soal"></div>
+<div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button><div id="hasil"></div></div>
 <script>
-const pg = [
-    {q:"Daun-daun kelapa itu melambai-lambai tertiup angin pantai. Adalah contoh majas?", o:["metafora","personifikasi","hiperbola","asosiasi"], k:1},
-    {q:"Suara tangisan adik menggelegar hingga membelah langit. Adalah majas?", o:["hiperbola","personifikasi","metafora","perbandingan"], k:0},
-    {q:"Raja siang mulai bersinar terang. Raja siang termasuk majas?", o:["personifikasi","hiperbola","metafora","sindiran"], k:2},
-    {q:"Alarm di kamarku berteriak membangunkanku. Adalah majas?", o:["metafora","hiperbola","personifikasi","ironi"], k:2},
-    {q:"Contoh majas hiperbola adalah?", o:["Bunga mawar tersenyum","Tubuhnya kurus tinggal tulang berbalut kulit","Rina adalah bintang kelas","Ombak berkejar-kejaran"], k:1},
-    {q:"Contoh majas metafora adalah?", o:["Hujan turun deras","Pena menari-nari","Dodi dijuluki kutu buku","Air mata mengalir"], k:2},
-    {q:"Kalimat personifikasi adalah?", o:["Angin malam berbisik lembut","Harga cabai meroket ke langit","Dewi malam menerangi jalan","Ayah banting tulang"], k:0},
-    {q:"Paragraf bersepeda: Ide pokok biasanya terletak di kalimat...?", o:["Utama / Awal paragraf (1)","Penjelas (2)","Penjelas (3)","Akhir paragraf (4)"], k:0},
-    {q:"Ide pendukung yang sesuai untuk paragraf tentang bersepeda adalah?", o:["Sepeda itu mahal","Bersepeda membuat otot kaki kuat","Semua wajib punya sepeda baru","Hanya boleh pagi hari"], k:1},
-    {q:"Ide pokok paragraf tentang sampah plastik umumnya membahas tentang...", o:["Cara daur ulang kreatif","Penyebab banjir bandang","Sampah plastik berbahaya bagi lingkungan","Jenis kantong plastik minimarket"], k:2},
-    {q:"Yang BUKAN merupakan ide pendukung dari bahaya sampah plastik adalah?", o:["Sulit membusuk di dalam tanah","Bisa sebabkan saluran air tersumbat","Bisa dijual sangat mahal seperti emas","Perlu dibatasi penggunaannya"], k:2},
-    {q:"Arti ungkapan 'rendah hati' adalah?", o:["tidak sombong","mudah sedih","pemalu","suka menolong"], k:0},
-    {q:"Arti ungkapan 'banting tulang' adalah?", o:["berolahraga keras","bekerja keras","sering sakit","mudah menyerah"], k:1},
-    {q:"Arti ungkapan 'buah tangan' adalah?", o:["buah segar ranum","kerajinan tangan","oleh-oleh","mainan anak"], k:2},
-    {q:"Arti istilah 'reboisasi' adalah?", o:["penebangan hutan secara liar","penanaman kembali hutan yang gundul","menyiram tanaman hias","membersihkan sampah di hutan"], k:1},
-    {q:"Makna istilah 'irigasi' dalam pertanian adalah?", o:["pengairan sawah","pembasmian hama padi","pemupukan padi organik","panen hasil kebun"], k:0},
-    {q:"Contoh kalimat bermakna denotasi (sebenarnya) adalah?", o:["Adik memetik bunga mawar merah di taman","Lani adalah bunga desa yang disukai","Kakak menjadi tangan kanan ayah","Pencuri itu akhirnya dibawa ke meja hijau"], k:0},
-    {q:"Contoh kalimat bermakna konotasi (kiasan) adalah?", o:["Ibu membeli kambing hitam untuk syukuran","Andi selalu dijadikan kambing hitam dalam masalah itu","Kucing lebat tidur di atas kursi","Adik makan apel merah yang manis"], k:1},
-    {q:"Perhatikan: (1) Tangan kanan Budi sakit terkena bola. (2) Ia adalah tangan kanan bos perusahaan. Analisis makna yang tepat adalah...", o:["(1) konotasi, (2) denotasi","(1) denotasi, (2) konotasi","Keduanya denotasi","Keduanya konotasi"], k:1},
-    {q:"Dalam sebuah teks prosedur langkah-langkah, bagian awal biasanya berisi tentang...", o:["Tujuan atau pengantar pembuatan/melakukan sesuatu","Kesimpulan akhir","Penutup dan saran","Biodata penulis teks"], k:0}
+const pg=[
+{q:"Daun-daun kelapa itu melambai-lambai tertiup angin pantai. Majasnya?",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1},
+{q:"Suara tangisan adik menggelegar hingga membelah langit. Majasnya?",o:["hiperbola","personifikasi","metafora","perbandingan"],k:0},
+{q:"Raja siang mulai bersinar terang. Raja siang termasuk majas?",o:["personifikasi","hiperbola","metafora","sindiran"],k:2},
+{q:"Alarm di kamarku berteriak membangunkanku. Majasnya?",o:["metafora","hiperbola","personifikasi","ironi"],k:2},
+{q:"Contoh majas hiperbola adalah?",o:["Bunga mawar tersenyum","Tubuhnya kurus tinggal tulang berbalut kulit","Rina adalah bintang kelas","Ombak berkejar-kejaran"],k:1},
+{q:"Contoh majas metafora adalah?",o:["Hujan turun deras","Pena menari-nari","Dodi dijuluki kutu buku","Air mata mengalir"],k:2},
+{q:"Kalimat personifikasi adalah?",o:["Angin malam berbisik lembut","Harga cabai meroket ke langit","Dewi malam menerangi jalan","Ayah banting tulang"],k:0},
+{q:"Paragraf bersepeda: Ide pokok ada di kalimat?",o:["(1)","(2)","(3)","(4)"],k:0},
+{q:"Ide pendukung paragraf bersepeda adalah?",o:["Sepeda itu mahal","Bersepeda membuat otot kaki kuat","Semua wajib punya sepeda baru","Hanya boleh pagi hari"],k:1},
+{q:"Ide pokok paragraf sampah plastik adalah?",o:["Cara daur ulang","Penyebab banjir","Sampah plastik berbahaya bagi lingkungan","Jenis kantong plastik"],k:2},
+{q:"Yang BUKAN ide pendukung sampah plastik?",o:["Sulit membusuk","Bisa sebabkan banjir","Bisa dijual sangat mahal","Kurangi kantong plastik"],k:2},
+{q:"Arti rendah hati adalah?",o:["tidak sombong","mudah sedih","pemalu","suka menolong"],k:0},
+{q:"Arti banting tulang adalah?",o:["berolahraga keras","bekerja keras","sering sakit","mudah menyerah"],k:1},
+{q:"Arti buah tangan adalah?",o:["buah segar","kerajinan tangan","oleh-oleh","mainan anak"],k:2},
+{q:"Arti reboisasi adalah?",o:["penebangan hutan","penanaman kembali hutan gundul","menyiram tanaman","bersihkan sampah"],k:1},
+{q:"Makna irigasi adalah?",o:["pengairan sawah","pembasmian hama","pemupukan padi","panen kebun"],k:0},
+{q:"Kalimat denotasi adalah?",o:["Adik memetik bunga mawar","Lani bunga desa","Kakak tangan kanan ayah","Pencuri dibawa ke meja hijau"],k:0},
+{q:"Kalimat konotasi adalah?",o:["Ibu beli kambing hitam syukuran","Andi dijadikan kambing hitam","Kucing tidur di kursi","Adik makan apel manis"],k:1},
+{q:"Tangan kanan Budi sakit (1), tangan kanan RT (2). Benar?",o:["(1) konotasi, (2) denotasi","(1) denotasi, (2) konotasi","Keduanya denotasi","Keduanya konotasi"],k:1},
+{q:"Teks langkah-langkah membuat sesuatu disebut?",o:["teks cerita","teks prosedur","teks pantun","teks pengumuman"],k:1},
+{q:"Urutan membuat teh manis yang benar?",o:["(3)-(1)-(4)-(2)","(3)-(4)-(1)-(2)","(1)-(3)-(4)-(2)","(1)-(2)-(3)-(4)"],k:0},
+{q:"Kata kerja perintah teks prosedur?",o:["melihat, mendengar","potonglah, masukkan, aduklah","berlari, melompat","indah, cantik"],k:1},
+{q:"Bagian awal teks prosedur berisi daftar benda disebut?",o:["tujuan","langkah-langkah","alat dan bahan","penutup"],k:2},
+{q:"Halo Raka! Apa kabar? ... Bagian surat ini?",o:["alamat surat","salam dan pembuka","isi surat","penutup"],k:1},
+{q:"Bahasa surat pribadi sebaiknya?",o:["sangat kaku","sopan, santai, akrab","bahasa asing","singkat seperti telegram"],k:1},
+{q:"Sekian dulu surat dariku... Bagian surat?",o:["kepala surat","pembuka","isi","penutup"],k:3},
+{q:"Orang yang mengajukan pertanyaan saat wawancara?",o:["narasumber","pewawancara","pembaca berita","penulis"],k:1},
+{q:"Orang yang memberi informasi saat wawancara?",o:["narasumber","penonton","pewawancara","ketua kelas"],k:0},
+{q:"Hal pertama sebelum wawancara?",o:["menulis laporan","menentukan tema & daftar pertanyaan","berpamitan","merekam suara"],k:1},
+{q:"Yang TIDAK termasuk laporan wawancara?",o:["nama narasumber","waktu & tempat","daftar makanan kesukaan pewawancara","daftar pertanyaan & jawaban"],k:2},
 ];
-
-let aktifSoal = 0;
-let jawabanSiswa = new Array(pg.length).fill(null);
-
-// Timer 60 menit mundur
-let waktu = 60 * 60;
-const timerInterval = setInterval(() => {
-    let m = Math.floor(waktu / 60);
-    let s = waktu % 60;
-    document.getElementById("timer").innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-    if (waktu > 0) {
-        waktu--;
-    } else {
-        clearInterval(timerInterval);
-        alert("Waktu habis!");
-        kumpul();
-    }
-}, 1000);
-
-function buatGrid() {
-    const grid = document.getElementById("grid");
-    grid.innerHTML = "";
-    pg.forEach((_, i) => {
-        let btn = document.createElement("button");
-        btn.innerText = i + 1;
-        btn.id = `grid-btn-${i}`;
-        if (jawabanSiswa[i] !== null) btn.classList.add("done");
-        if (i === aktifSoal) btn.classList.add("active");
-        btn.onclick = () => { aktifSoal = i; muatSoal(); };
-        grid.appendChild(btn);
-    });
-}
-
-function muatSoal() {
-    const s = pg[aktifSoal];
-    let html = `<div class="soal-text">Soal ${aktifSoal + 1} dari ${pg.length}<br><br>${s.q}</div>`;
-    s.o.forEach((opsi, idx) => {
-        let selClass = jawabanSiswa[aktifSoal] === idx ? "sel" : "";
-        html += `<button class="opt ${selClass}" onclick="pilih(${idx})">${String.fromCharCode(65 + idx)}. ${opsi}</button>`;
-    });
-    document.getElementById("soal").innerHTML = html;
-
-    // Tombol Navigasi Prev/Next
-    document.getElementById("prev-btn").disabled = aktifSoal === 0;
-    document.getElementById("next-btn").disabled = aktifSoal === pg.length - 1;
-
-    buatGrid();
-}
-
-function pilih(idx) {
-    jawabanSiswa[aktifSoal] = idx;
-    muatSoal();
-}
-
-function ubahSoal(dir) {
-    aktifSoal += dir;
-    if (aktifSoal < 0) aktifSoal = 0;
-    if (aktifSoal >= pg.length) aktifSoal = pg.length - 1;
-    muatSoal();
-}
-
-function kumpul() {
-    let nama = document.getElementById("nama").value.trim();
-    let kelas = document.getElementById("kelas").value.trim();
-
-    if (!nama || !kelas) {
-        alert("Mohon isi Nama dan Kelas terlebih dahulu!");
-        return;
-    }
-
-    let belumJawab = jawabanSiswa.filter(j => j === null).length;
-    if (belumJawab > 0) {
-        let konfirmasi = confirm(`Masih ada ${belumJawab} soal yang belum dijawab. Yakin ingin mengumpulkan?`);
-        if (!konfirmasi) return;
-    }
-
-    clearInterval(timerInterval);
-
-    let benar = 0;
-    pg.forEach((s, i) => {
-        if (jawabanSiswa[i] === s.k) benar++;
-    });
-
-    let nilai = Math.round((benar / pg.length) * 100);
-
-    let hasilDiv = document.getElementById("hasil");
-    hasilDiv.innerHTML = `
-        <div style="background:#f8fafc; padding:20px; border-radius:12px; border:2px solid #cbd5e1; margin-top:15px;">
-            <h3>Hasil Ujian CBT</h3>
-            <p>Nama: ${nama} (${kelas})</p>
-            <p>Jawaban Benar: ${benar} dari ${pg.length}</p>
-            <p style="font-size:24px; color:#16a34a;">Nilai Akhir: ${nilai}</p>
-        </div>
-    `;
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-}
-
-// Inisialisasi awal saat halaman dibuka
-muatSoal();
-</script>
-
-</body>
-</html>
+const isian=[
+{a:"personifikasi",q:"1. Majas benda mati seperti manusia disebut?"},
+{a:"ide pokok",q:"2. Gagasan utama paragraf disebut?"},
+{a:"suka menolong",q:"3. Arti ringan tangan? (suka menolong / rajin membantu)"},
+{a:"denotasi",q:"4. Makna sebenarnya tanpa kiasan disebut?"},
+{a:"narasumber",q:"5. Orang yang menjawab pertanyaan wawancara disebut?"},
+];
+let jawab=new Array(30).fill(-1);
+let html="";
+pg.forEach((s,i)=>{
+ html+=`<div class="card"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</button>`).join("")+`</div>`;
+});
+html+=`<div class="card"><b>BAGIAN II - ISIAN SINGKAT</b>`;
+isian.forEach((s,i)=>{ html+=`<p>${s.q}</p><input id="isian${i}" placeholder="Ketik jawaban...">`;});
+html+=`</div><div class="card"><b>BAGIAN III - URAIAN (Dinilai Guru)</b>
+<p>1. Buat 1 kalimat hiperbola!</p><textarea id="uraian0"></textarea>
+<p>2. Tulis 3 bagian utama teks prosedur!</p><textarea id="uraian1"></textarea>
+<p>3. Jelaskan beda bintang: (a) bintang di langit, (b) bintang lapangan!</p><textarea id="uraian2"></textarea>
+<p>4. Sebutkan 4 unsur surat pribadi!</p><textarea id="uraian3"></textarea>
+<p>5. Tulis 3 hal dalam laporan wawancara!</p><textarea id="uraian4"></textarea></div>`;
+document.getElementById("soal").innerHTML=html;
+let grid=""; for(let i=0;i<30;i++) grid+=`<button id="g${i}" onclick="document.getElementById('soal').children[${i}].scrollIntoView()">${i+1}</button>`; document.getElementById("grid").innerHTML=grid;
+function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
+let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
+function kumpul(){ let benar=0; pg.forEach((s,i)=>{ if(jawab[i]==s.k) benar++; }); let benarIsian=0; isian.forEach((s,i)=>{ let v=document.getElementById("isian"+i).value.toLowerCase(); if(v.includes(s.a)) benarIsian++; }); let nilaiPG=Math.round(benar/30*100); let totalBenar=benar+benarIsian; document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benar}/30 (Nilai: ${nilaiPG})<br>Isian Benar: ${benarIsian}/5<br>Total Benar PG+Isian: ${totalBenar}/35<br>Uraian: Menunggu dinilai guru<br><br>Simpan screenshot ini untuk guru ya!`; window.scrollTo(0,document.body.scrollHeight); }
+</script></body></html>
