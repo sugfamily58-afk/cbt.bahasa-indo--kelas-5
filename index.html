@@ -14,7 +14,7 @@ const pg=[
 {q:"“Suara tangisan adik menggelegar hingga membelah langit.” Jenis majas pada kalimat di atas adalah ....",o:["hiperbola","metafora","personifikasi","perbandingan"],k:0},
 {q:"“Raja siang mulai bersinar terang di pagi hari.” Kata raja siang (artinya matahari) pada kalimat di atas termasuk majas ....",o:["personifikasi","hiperbola","metafora","sindiran"],k:2},
 {q:"“Alarm di kamarku berteriak membangunkanku setiap pagi.” Majas yang digunakan dalam kalimat tersebut adalah ....",o:["metafora","hiperbola","personifikasi","ironi"],k:2},
-{q:"Contoh kalimat yang menggunakan majas hiperbola (melebih-lebihkan) adalah ...",o:["Bunga mawar di taman tersenyum menyambut pagi.","Tubuhnya kurus kering tinggal tulang berbalut kulit.","Rina adalah bintang kelas di sekolah kami.","Ombak laut berkejar-kejaran menuju pantai."],k:1},
+{q:"Contoh kalimat yang menggunakan majas hiperbola (melebih-lebihkan) adalah ....",o:["Bunga mawar di taman tersenyum menyambut pagi.","Tubuhnya kurus kering tinggal tulang berbalut kulit.","Rina adalah bintang kelas di sekolah kami.","Ombak laut berkejar-kejaran menuju pantai."],k:1},
 {q:"Contoh kalimat yang menggunakan majas metafora adalah ....",o:["Hujan turun sangat deras membasahi bumi.","Pena itu menari-nari di atas buku tulis.","Dodi dijuluki kutu buku karena sangat rajin membaca.","Air matanya mengalir menganak sungai."],k:2},
 {q:"Kalimat di bawah ini yang menggunakan majas personifikasi adalah ....",o:["Angin malam berbisik lembut di telingaku.","Harga cabai sekarang meroket tinggi sampai ke langit.","Dewi malam menerangi jalanan yang gelap gulita.","Ayah membanting tulang demi keluarga."],k:0},
 {q:"Ide pokok paragraf tersebut terdapat pada kalimat nomor ....",o:["(1)","(2)","(3)","(4)"],k:0},
@@ -48,15 +48,3 @@ const isian=[
 {a:"denotasi",q:"4. Makna kata yang sesuai dengan arti sebenarnya dan tidak mengandung kiasan disebut makna ..."},
 {a:"narasumber",q:"5. Orang yang memberikan informasi atau menjawab pertanyaan saat kegiatan wawancara disebut ..."},
 ];
-let jawab=new Array(30).fill(-1);
-let html="";
-pg.forEach((s,i)=>{
- if(i===7){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 8 dan 9!</b><p>(1) Bersepeda adalah olahraga yang sangat menyehatkan tubuh. (2) Dengan bersepeda secara rutin, otot kaki menjadi lebih kuat. (3) Selain itu, bersepeda juga membuat hati menjadi senang. (4) Oleh karena itu, banyak anak suka bersepeda di sore hari.</p></div>`; }
- if(i===9){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 10 dan 11!</b><p>Sampah plastik sangat berbahaya bagi lingkungan. Sampah plastik sulit membusuk di dalam tanah. Jika dibuang ke sungai, sampah plastik dapat menyumbat aliran air dan menyebabkan banjir. Kita harus mengurangi penggunaan kantong plastik.</p></div>`; }
- html+=`<div class="card"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</button>`).join("")+`</div>`;
-});
-let grid=""; for(let i=0;i<30;i++) grid+=`<button id="g${i}" onclick="document.getElementById('soal').children[${i}].scrollIntoView()">${i+1}</button>`; document.getElementById("grid").innerHTML=grid;
-function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
-let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
-function kumpul(){ let benar=0; pg.forEach((s,i)=>{ if(jawab[i]==s.k) benar++; }); let benarIsian=0; isian.forEach((s,i)=>{ let v=document.getElementById("isian"+i).value.toLowerCase(); if(v.includes(s.a)) benarIsian++; }); let nilaiPG=Math.round(benar/30*100); let totalBenar=benar+benarIsian; document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benar}/30 (Nilai: ${nilaiPG})<br>Isian Benar: ${benarIsian}/5<br>Total Benar PG+Isian: ${totalBenar}/35<br>Uraian: Menunggu dinilai guru`; window.scrollTo(0,document.body.scrollHeight); }
-</script></body></html>
