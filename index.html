@@ -1,13 +1,33 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>CBT Bahasa Indonesia Kelas 5</title>
-<style>body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px;color:#222;color-scheme:light} .top{background:#1e3a8a;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between} .card{background:#fff;padding:18px;border-radius:16px;margin-top:14px;color:#222} .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff;color:#222 !important;font-size:16px;cursor:pointer} .opt.sel{background:#dbeafe;border-color:#2563eb;color:#1e40af !important} input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;color:#222;background:#fff} button{background:#16a34a;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%;cursor:pointer} #hasil{font-size:22px;font-weight:bold;text-align:center;padding:20px;color:#222} .grid{display:flex;flex-wrap:wrap;gap:8px} .grid button{width:48px;padding:10px;background:#eee;color:#000} .grid button.done{background:#22c55e;color:#fff}</style>
+<style>
+html{color-scheme:light only}
+body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px;color:#111 !important;background-color:#f0f4f8 !important}
+.top{background:#1e3a8a;color:#fff !important;padding:16px;border-radius:12px;display:flex;justify-content:space-between}
+.top *{-webkit-text-fill-color:#fff;color:#fff !important}
+.card{background:#fff !important;padding:18px;border-radius:16px;margin-top:14px;color:#111 !important}
+.card b,.card p{color:#111 !important;-webkit-text-fill-color:#111 !important}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef9c3 !important;color:#000 !important;-webkit-text-fill-color:#000 !important;font-size:17px;font-weight:bold;cursor:pointer}
+.opt.sel{background:#bfdbfe !important;border-color:#2563eb;color:#1e40af !important;-webkit-text-fill-color:#1e40af !important}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;color:#111 !important;-webkit-text-fill-color:#111 !important;background:#fff !important}
+button{background:#16a34a !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%;cursor:pointer}
+#hasil{font-size:20px;font-weight:bold;text-align:center;padding:20px;color:#111 !important;-webkit-text-fill-color:#111 !important}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.grid div{width:48px;padding:10px;background:#eee !important;color:#000 !important;-webkit-text-fill-color:#000 !important;text-align:center;border-radius:12px;cursor:pointer}
+.grid div.done{background:#22c55e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+.review{padding:12px;border-radius:12px;margin:8px 0;font-size:15px;color:#111 !important;-webkit-text-fill-color:#111 !important}
+.benar{background:#dcfce7 !important;border:2px solid #22c55e}
+.salah{background:#fee2e2 !important;border:2px solid #ef4444}
+@media (prefers-color-scheme: dark){ body,.card,input{background:#fff !important;color:#111 !important;-webkit-text-fill-color:#111 !important} .opt{background:#fef9c3 !important;color:#000 !important;-webkit-text-fill-color:#000 !important} .opt.sel{background:#bfdbfe !important;color:#1e40af !important;-webkit-text-fill-color:#1e40af !important} }
+</style>
 </head><body>
 <div class="top"><b>CBT - BAHASA INDONESIA KELAS 5 SD</b><span id="timer">60:00</span></div>
 <div class="card">Nama: <input id="nama" placeholder="Tulis namamu..."> Kelas: <input id="kelas" placeholder="Contoh: V-A"></div>
 <div class="card"><b>DAFTAR SOAL</b><div class="grid" id="grid"></div></div>
 <div id="soal"></div>
-<div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button><div id="hasil"></div></div>
+<div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button><div id="hasil"></div><div id="review"></div></div>
 <script>
 const pg=[
 {q:"“Daun-daun kelapa itu melambai-lambai tertiup angin pantai.” Kalimat tersebut menggunakan majas ....",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1},
@@ -53,14 +73,20 @@ let html="";
 pg.forEach((s,i)=>{
  if(i===7){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 8 dan 9!</b><p>(1) Bersepeda adalah olahraga yang sangat menyehatkan tubuh. (2) Dengan bersepeda secara rutin, otot kaki menjadi lebih kuat. (3) Selain itu, bersepeda juga membuat hati menjadi senang. (4) Oleh karena itu, banyak anak suka bersepeda di sore hari.</p></div>`; }
  if(i===9){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 10 dan 11!</b><p>Sampah plastik sangat berbahaya bagi lingkungan. Sampah plastik sulit membusuk di dalam tanah. Jika dibuang ke sungai, sampah plastik dapat menyumbat aliran air dan menyebabkan banjir. Kita harus mengurangi penggunaan kantong plastik.</p></div>`; }
- html+=`<div class="card" id="soal${i}"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</button>`).join("")+`</div>`;
+ html+=`<div class="card" id="soal${i}"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<div class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</div>`).join("")+`</div>`;
 });
 html+=`<div class="card"><b>BAGIAN II - ISIAN SINGKAT</b>`;
 isian.forEach((s,i)=>{ html+=`<p>${s.q}</p><input id="isian${i}" placeholder="Ketik jawaban...">`;});
 html+=`</div>`;
 document.getElementById("soal").innerHTML=html;
-let grid=""; for(let i=0;i<30;i++) grid+=`<button id="g${i}" onclick="document.getElementById('soal${i}').scrollIntoView({behavior:'smooth'})">${i+1}</button>`; document.getElementById("grid").innerHTML=grid;
+let grid=""; for(let i=0;i<30;i++) grid+=`<div id="g${i}" onclick="document.getElementById('soal${i}').scrollIntoView({behavior:'smooth'})">${i+1}</div>`; document.getElementById("grid").innerHTML=grid;
 function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
 let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
-function kumpul(){ let benar=0; pg.forEach((s,i)=>{ if(jawab[i]==s.k) benar++; }); let benarIsian=0; isian.forEach((s,i)=>{ let v=document.getElementById("isian"+i).value.toLowerCase(); if(v.includes(s.a)) benarIsian++; }); let nilaiPG=Math.round(benar/30*100); let totalBenar=benar+benarIsian; document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benar}/30 (Nilai: ${nilaiPG})<br>Isian Benar: ${benarIsian}/5<br>Total Benar PG+Isian: ${totalBenar}/35`; window.scrollTo(0,document.body.scrollHeight); }
+function kumpul(){ let benar=0; let rev="<h3>PEMBAHASAN JAWABAN</h3>";
+ pg.forEach((s,i)=>{ let ok=jawab[i]==s.k; if(ok) benar++; let jwbKamu=jawab[i]==-1?"Tidak dijawab":"ABCD"[jawab[i]]+". "+s.o[jawab[i]]; rev+=`<div class="review ${ok?"benar":"salah"}"><b>Soal ${i+1} ${ok?"✅ BENAR":"❌ SALAH"}</b><br>${s.q}<br>Jawaban kamu: ${jwbKamu}<br>${ok?"":`Jawaban benar: ${"ABCD"[s.k]}. ${s.o[s.k]}`}</div>`; });
+ let benarIsian=0; isian.forEach((s,i)=>{ let v=document.getElementById("isian"+i).value.toLowerCase(); let ok=v.includes(s.a); if(ok) benarIsian++; rev+=`<div class="review ${ok?"benar":"salah"}"><b>Isian ${i+1} ${ok?"✅ BENAR":"❌ SALAH"}</b><br>${s.q}<br>Jawaban kamu: ${document.getElementById("isian"+i).value||"(kosong)"}<br>${ok?"":`Jawaban benar: ${s.a}`}</div>`; });
+ let nilaiPG=Math.round(benar/30*100); let totalBenar=benar+benarIsian;
+ document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benar}/30 (Nilai: ${nilaiPG})<br>Isian Benar: ${benarIsian}/5<br>Total Benar PG+Isian: ${totalBenar}/35`;
+ document.getElementById("review").innerHTML=rev; window.scrollTo(0,document.body.scrollHeight);
+}
 </script></body></html>
