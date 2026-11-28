@@ -1,92 +1,856 @@
+
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>CBT Bahasa Indonesia Kelas 5</title>
+
 <style>
-html{color-scheme:light only}
-body{font-family:Arial;background:#f0f4f8;margin:0;padding:16px;color:#111 !important;background-color:#f0f4f8 !important}
-.top{background:#1e3a8a;color:#fff !important;padding:16px;border-radius:12px;display:flex;justify-content:space-between}
-.top *{-webkit-text-fill-color:#fff;color:#fff !important}
-.card{background:#fff !important;padding:18px;border-radius:16px;margin-top:14px;color:#111 !important}
-.card b,.card p{color:#111 !important;-webkit-text-fill-color:#111 !important}
-.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef9c3 !important;color:#000 !important;-webkit-text-fill-color:#000 !important;font-size:17px;font-weight:bold;cursor:pointer}
-.opt.sel{background:#bfdbfe !important;border-color:#2563eb;color:#1e40af !important;-webkit-text-fill-color:#1e40af !important}
-input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;color:#111 !important;-webkit-text-fill-color:#111 !important;background:#fff !important}
-button{background:#16a34a !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%;cursor:pointer}
-#hasil{font-size:20px;font-weight:bold;text-align:center;padding:20px;color:#111 !important;-webkit-text-fill-color:#111 !important}
-.grid{display:flex;flex-wrap:wrap;gap:8px}
-.grid div{width:48px;padding:10px;background:#eee !important;color:#000 !important;-webkit-text-fill-color:#000 !important;text-align:center;border-radius:12px;cursor:pointer}
-.grid div.done{background:#22c55e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
-.review{padding:12px;border-radius:12px;margin:8px 0;font-size:15px;color:#111 !important;-webkit-text-fill-color:#111 !important}
-.benar{background:#dcfce7 !important;border:2px solid #22c55e}
-.salah{background:#fee2e2 !important;border:2px solid #ef4444}
-@media (prefers-color-scheme: dark){ body,.card,input{background:#fff !important;color:#111 !important;-webkit-text-fill-color:#111 !important} .opt{background:#fef9c3 !important;color:#000 !important;-webkit-text-fill-color:#000 !important} .opt.sel{background:#bfdbfe !important;color:#1e40af !important;-webkit-text-fill-color:#1e40af !important} }
-</style>
-</head><body>
-<div class="top"><b>CBT - BAHASA INDONESIA KELAS 5 SD</b><span id="timer">60:00</span></div>
-<div class="card">Nama: <input id="nama" placeholder="Tulis namamu..."> Kelas: <input id="kelas" placeholder="Contoh: V-A"></div>
-<div class="card"><b>DAFTAR SOAL</b><div class="grid" id="grid"></div></div>
-<div id="soal"></div>
-<div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI</button><div id="hasil"></div><div id="review"></div></div>
-<script>
-const pg=[
-{q:"“Daun-daun kelapa itu melambai-lambai tertiup angin pantai.” Kalimat tersebut menggunakan majas ....",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1},
-{q:"“Suara tangisan adik menggelegar hingga membelah langit.” Jenis majas pada kalimat di atas adalah ....",o:["hiperbola","metafora","personifikasi","perbandingan"],k:0},
-{q:"“Raja siang mulai bersinar terang di pagi hari.” Kata raja siang (artinya matahari) pada kalimat di atas termasuk majas ....",o:["personifikasi","hiperbola","metafora","sindiran"],k:2},
-{q:"“Alarm di kamarku berteriak membangunkanku setiap pagi.” Majas yang digunakan dalam kalimat tersebut adalah ....",o:["metafora","hiperbola","personifikasi","ironi"],k:2},
-{q:"Contoh kalimat yang menggunakan majas hiperbola (melebih-lebihkan) adalah ....",o:["Bunga mawar di taman tersenyum menyambut pagi.","Tubuhnya kurus kering tinggal tulang berbalut kulit.","Rina adalah bintang kelas di sekolah kami.","Ombak laut berkejar-kejaran menuju pantai."],k:1},
-{q:"Contoh kalimat yang menggunakan majas metafora adalah ....",o:["Hujan turun sangat deras membasahi bumi.","Pena itu menari-nari di atas buku tulis.","Dodi dijuluki kutu buku karena sangat rajin membaca.","Air matanya mengalir menganak sungai."],k:2},
-{q:"Kalimat di bawah ini yang menggunakan majas personifikasi adalah ....",o:["Angin malam berbisik lembut di telingaku.","Harga cabai sekarang meroket tinggi sampai ke langit.","Dewi malam menerangi jalanan yang gelap gulita.","Ayah membanting tulang demi keluarga."],k:0},
-{q:"Ide pokok paragraf tersebut terdapat pada kalimat nomor ....",o:["(1)","(2)","(3)","(4)"],k:0},
-{q:"Salah satu ide pendukung dalam paragraf di atas adalah ....",o:["Bersepeda adalah olahraga yang mahal.","Bersepeda membuat otot kaki menjadi lebih kuat.","Semua anak wajib memiliki sepeda baru.","Bersepeda hanya boleh dilakukan di pagi hari."],k:1},
-{q:"Ide pokok dari paragraf di atas adalah ....",o:["cara mendaur ulang sampah plastik","penyebab terjadinya banjir di sungai","sampah plastik sangat berbahaya bagi lingkungan","jenis-jenis kantong plastik"],k:2},
-{q:"Berikut ini yang bukan merupakan ide pendukung dari paragraf di atas adalah ....",o:["Sampah plastik sulit membusuk di tanah.","Sampah plastik di sungai dapat menyebabkan banjir.","Sampah plastik bisa dijual dengan harga sangat mahal.","Kita harus mengurangi penggunaan kantong plastik."],k:2},
-{q:"“Meskipun menjadi juara kelas, Siti tetap rendah hati kepada teman-temannya.” Arti ungkapan (idiom) rendah hati adalah ....",o:["tidak sombong","mudah sedih","pemalu","suka menolong"],k:0},
-{q:"“Ayah selalu banting tulang bekerja untuk membiayai sekolahku.” Makna ungkapan banting tulang adalah ....",o:["berolahraga keras","bekerja keras","sering sakit","mudah menyerah"],k:1},
-{q:"“Paman pulang dari Bandung membawa banyak buah tangan.” Kata buah tangan artinya ....",o:["buah-buahan segar","kerajinan tangan","oleh-oleh","mainan anak"],k:2},
-{q:"“Siswa kelas 5 melakukan kegiatan reboisasi di bukit yang gundul.” Arti kosakata reboisasi adalah ....",o:["penebangan pohon di hutan","penanaman kembali hutan yang gundul","penyiraman tanaman di taman","pembersihan sampah di sungai"],k:1},
-{q:"“Petani membuat saluran irigasi agar sawah tidak kekeringan.” Makna kata irigasi adalah ....",o:["pengairan sawah","pemupukan padi","pembasmian hama","pemanenan hasil kebun"],k:0},
-{q:"Manakah kalimat di bawah ini yang menggunakan kata bermakna denotasi (makna sebenarnya)?",o:["Adik memetik bunga mawar di halaman rumah.","Lani menjadi bunga desa karena wajahnya yang cantik.","Kakak adalah tangan kanan ayah di toko.","Pencuri itu akhirnya dibawa ke meja hijau."],k:0},
-{q:"Kalimat berikut yang memiliki kata bermakna konotasi (makna kiasan) adalah ....",o:["Ibu membeli kambing hitam untuk acara syukuran.","Andi sering dijadikan kambing hitam saat temannya berbuat salah.","Kucing itu tidur di atas kursi kayu.","Adik makan buah apel yang manis."],k:1},
-{q:"Perhatikan dua kalimat berikut! (1) Tangan kanan Budi sakit karena terjatuh dari sepeda. (2) Pak RT mempercayakan tugas itu kepada tangan kanannya. Pernyataan yang benar adalah ....",o:["Kalimat (1) bermakna konotasi, kalimat (2) bermakna denotasi.","Kalimat (1) bermakna denotasi, kalimat (2) bermakna konotasi.","Kedua kalimat bermakna denotasi.","Kedua kalimat bermakna konotasi."],k:1},
-{q:"Teks yang berisi langkah-langkah atau cara membuat sesuatu secara berurutan disebut ....",o:["teks cerita","teks prosedur","teks pantun","teks pengumuman"],k:1},
-{q:"Perhatikan langkah membuat teh manis berikut! (1) Masukkan gula pasir dan teh celup ke dalam gelas. (2) Aduk hingga gula larut dan air berubah warna. (3) Siapkan gelas dan air panas. (4) Tuangkan air panas ke dalam gelas. Urutan langkah membuat teh manis yang benar adalah ....",o:["(3) - (1) - (4) - (2)","(3) - (4) - (1) - (2)","(1) - (3) - (4) - (2)","(1) - (2) - (3) - (4)"],k:0},
-{q:"Kata kerja yang sering dipakai pada langkah-langkah teks prosedur adalah kata perintah, seperti ....",o:["melihat, mendengar, membaca","potonglah, masukkan, aduklah","berlari, melompat, tidur","indah, cantik, bersih"],k:1},
-{q:"Bagian awal teks prosedur yang berisi daftar benda atau makanan yang diperlukan disebut ....",o:["tujuan","langkah-langkah","alat dan bahan","penutup"],k:2},
-{q:"Perhatikan penggalan surat berikut! “Halo, Raka! Apa kabar? Semoga kamu dan keluarga di Surabaya selalu sehat, ya.” Penggalan surat pribadi tersebut adalah bagian ....",o:["alamat surat","salam dan kalimat pembuka","isi surat","penutup surat"],k:1},
-{q:"Bahasa yang digunakan dalam surat pribadi kepada teman atau sahabat sebaiknya ....",o:["sangat kaku dan resmi","sopan, santai, dan akrab","menggunakan bahasa asing","singkat seperti telegram"],k:1},
-{q:"“Sekian dulu surat dariku, ya. Kutunggu balasan darimu. Sampai jumpa!” Bagian surat pribadi di atas disebut ....",o:["kepala surat","pembuka surat","isi surat","penutup surat"],k:3},
-{q:"Orang yang mengajukan pertanyaan saat kegiatan wawancara disebut ....",o:["narasumber","pewawancara","pembaca berita","penulis"],k:1},
-{q:"Orang yang memberikan informasi atau menjawab pertanyaan saat wawancara disebut ....",o:["narasumber","pewawancara","penonton","ketua kelas"],k:0},
-{q:"Hal pertama yang harus disiapkan sebelum melakukan wawancara adalah ....",o:["menulis laporan hasil wawancara","menentukan tema dan membuat daftar pertanyaan","berpamitan kepada narasumber","merekam suara narasumber"],k:1},
-{q:"Berikut ini yang tidak termasuk dalam laporan hasil wawancara adalah ....",o:["nama narasumber dan pewawancara","waktu dan tempat wawancara","daftar makanan kesukaan pewawancara","daftar pertanyaan dan jawaban narasumber"],k:2},
-];
-const isian=[
-{a:"personifikasi",q:"1. Majas yang mengumpamakan benda mati seolah-olah dapat bertingkah laku seperti manusia disebut majas ..."},
-{a:"ide pokok",q:"2. Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut ..."},
-{a:"suka menolong",q:"3. “Ani anak yang ringan tangan, ia selalu membantu ibu menyapu rumah.” Arti ungkapan ringan tangan adalah ..."},
-{a:"denotasi",q:"4. Makna kata yang sesuai dengan arti sebenarnya dan tidak mengandung kiasan disebut makna ..."},
-{a:"narasumber",q:"5. Orang yang memberikan informasi atau menjawab pertanyaan saat kegiatan wawancara disebut ..."},
-];
-let jawab=new Array(30).fill(-1);
-let html="";
-pg.forEach((s,i)=>{
- if(i===7){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 8 dan 9!</b><p>(1) Bersepeda adalah olahraga yang sangat menyehatkan tubuh. (2) Dengan bersepeda secara rutin, otot kaki menjadi lebih kuat. (3) Selain itu, bersepeda juga membuat hati menjadi senang. (4) Oleh karena itu, banyak anak suka bersepeda di sore hari.</p></div>`; }
- if(i===9){ html+=`<div class="card"><b>Bacalah paragraf berikut untuk menjawab soal nomor 10 dan 11!</b><p>Sampah plastik sangat berbahaya bagi lingkungan. Sampah plastik sulit membusuk di dalam tanah. Jika dibuang ke sungai, sampah plastik dapat menyumbat aliran air dan menyebabkan banjir. Kita harus mengurangi penggunaan kantong plastik.</p></div>`; }
- html+=`<div class="card" id="soal${i}"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<div class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</div>`).join("")+`</div>`;
-});
-html+=`<div class="card"><b>BAGIAN II - ISIAN SINGKAT</b>`;
-isian.forEach((s,i)=>{ html+=`<p>${s.q}</p><input id="isian${i}" placeholder="Ketik jawaban...">`;});
-html+=`</div>`;
-document.getElementById("soal").innerHTML=html;
-let grid=""; for(let i=0;i<30;i++) grid+=`<div id="g${i}" onclick="document.getElementById('soal${i}').scrollIntoView({behavior:'smooth'})">${i+1}</div>`; document.getElementById("grid").innerHTML=grid;
-function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
-let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
-function kumpul(){ let benar=0; let rev="<h3>PEMBAHASAN JAWABAN</h3>";
- pg.forEach((s,i)=>{ let ok=jawab[i]==s.k; if(ok) benar++; let jwbKamu=jawab[i]==-1?"Tidak dijawab":"ABCD"[jawab[i]]+". "+s.o[jawab[i]]; rev+=`<div class="review ${ok?"benar":"salah"}"><b>Soal ${i+1} ${ok?"✅ BENAR":"❌ SALAH"}</b><br>${s.q}<br>Jawaban kamu: ${jwbKamu}<br>${ok?"":`Jawaban benar: ${"ABCD"[s.k]}. ${s.o[s.k]}`}</div>`; });
- let benarIsian=0; isian.forEach((s,i)=>{ let v=document.getElementById("isian"+i).value.toLowerCase(); let ok=v.includes(s.a); if(ok) benarIsian++; rev+=`<div class="review ${ok?"benar":"salah"}"><b>Isian ${i+1} ${ok?"✅ BENAR":"❌ SALAH"}</b><br>${s.q}<br>Jawaban kamu: ${document.getElementById("isian"+i).value||"(kosong)"}<br>${ok?"":`Jawaban benar: ${s.a}`}</div>`; });
- let nilaiPG=Math.round(benar/30*100); let totalBenar=benar+benarIsian;
- document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benar}/30 (Nilai: ${nilaiPG})<br>Isian Benar: ${benarIsian}/5<br>Total Benar PG+Isian: ${totalBenar}/35`;
- document.getElementById("review").innerHTML=rev; window.scrollTo(0,document.body.scrollHeight);
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f4f8;
+ color:#1e293b;
 }
-</script></body></html>
+header{
+ background:#1e3a8a;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;font-size:13px}
+
+.container{
+ max-width:1000px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0000000d;
+ margin-bottom:15px;
+}
+.hidden{display:none!important}
+input[type=text]{
+ width:100%;
+ padding:13px;
+ margin-top:8px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:16px;
+ color:#111;
+ background:white;
+}
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 18px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+}
+.primary{background:#2563eb;color:white}
+.secondary{background:#e2e8f0;color:#334155}
+.danger{background:#dc2626;color:white}
+button:disabled{opacity:.4;cursor:not-allowed}
+
+.info{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ font-weight:bold;
+}
+.timer{
+ color:#dc2626;
+ font-size:19px;
+}
+.progress{
+ height:9px;
+ background:#e2e8f0;
+ border-radius:10px;
+ overflow:hidden;
+ margin:15px 0;
+}
+.progress-bar{
+ height:100%;
+ width:0;
+ background:#2563eb;
+ transition:width .2s;
+}
+.layout{
+ display:grid;
+ grid-template-columns:1fr 210px;
+ gap:15px;
+}
+.question-title{
+ color:#1d4ed8;
+ font-weight:bold;
+ font-size:14px;
+ margin-bottom:12px;
+}
+.question-number{
+ color:#64748b;
+ font-size:13px;
+}
+.question{
+ font-size:18px;
+ font-weight:bold;
+ line-height:1.7;
+ margin:15px 0 20px;
+}
+.passage{
+ background:#eff6ff;
+ border-left:4px solid #2563eb;
+ padding:14px;
+ border-radius:8px;
+ margin:15px 0;
+ line-height:1.8;
+ font-size:15px;
+ color:#1e293b;
+}
+.option{
+ display:block;
+ border:1px solid #f59e0b;
+ background:#fef9c3;
+ border-radius:9px;
+ padding:13px;
+ margin:10px 0;
+ cursor:pointer;
+ font-size:16px;
+ color:#111;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ background:#bfdbfe;
+ border-color:#2563eb;
+ color:#1e40af;
+}
+.option input{margin-right:10px}
+.answer-input{
+ width:100%;
+ padding:14px;
+ border:2px solid #cbd5e1;
+ border-radius:9px;
+ font-size:16px;
+ margin-top:10px;
+}
+.nav-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:7px;
+ margin-top:12px;
+}
+.nav-grid button{
+ padding:10px 0;
+ background:#e2e8f0;
+ color:#334155;
+}
+.nav-grid button.answered{
+ background:#16a34a;
+ color:white;
+}
+.nav-grid button.active{
+ background:#1d4ed8;
+ color:white;
+ outline:3px solid #bfdbfe;
+}
+.controls{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:25px;
+}
+.controls button{flex:1}
+.small{
+ font-size:12px;
+ color:#64748b;
+ line-height:1.7;
+}
+.score{
+ font-size:54px;
+ font-weight:bold;
+ color:#1d4ed8;
+ margin:15px;
+ text-align:center;
+}
+#result{text-align:center}
+.review-item{
+ border-bottom:1px solid #e2e8f0;
+ padding:15px 0;
+ text-align:left;
+ line-height:1.7;
+}
+.correct{color:#15803d;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+.review-passage{
+ background:#eff6ff;
+ padding:12px;
+ border-radius:8px;
+ margin:8px 0;
+}
+@media(max-width:650px){
+ .layout{grid-template-columns:1fr}
+ .question{font-size:17px}
+ .card{padding:16px}
+ header h1{font-size:19px}
+}
+@media(prefers-color-scheme:dark){
+ body{background:#f0f4f8;color:#1e293b}
+ .card{background:white;color:#111}
+ input{background:white;color:#111}
+}
+@media print{
+ header{background:white;color:black}
+ #exam,#start{display:none!important}
+ body{background:white}
+ .card{box-shadow:none}
+ button{display:none!important}
+ .review-item{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>CBT BAHASA INDONESIA</h1>
+<p>KELAS 5 SD • SEMESTER 1</p>
+</header>
+
+<div class="container">
+
+<!-- HALAMAN AWAL -->
+
+<div class="card" id="start">
+<h2>Welcome to Bahasa Indonesia Test!</h2>
+<p>Kerjakan semua soal dengan teliti. Selamat mengerjakan!</p>
+
+<label>Nama Siswa</label>
+<input type="text" id="studentName" placeholder="Tulis nama lengkap...">
+
+<br><br>
+
+<label>Kelas</label>
+<input type="text" id="studentClass" placeholder="Contoh: V-A">
+
+<br><br>
+
+<div class="small">
+<b>INFORMASI UJIAN</b><br>
+Mata Pelajaran: Bahasa Indonesia<br>
+Kelas: 5 Primary<br>
+Pilihan Ganda: 30 soal<br>
+Isian Singkat: 5 soal<br>
+Total: 35 soal<br>
+Waktu: 60 menit
+</div>
+
+<br>
+<button class="primary" onclick="startTest()">START EXAM</button>
+</div>
+
+<!-- HALAMAN UJIAN -->
+
+<div id="exam" class="hidden">
+
+<div class="card">
+<div class="info">
+<span id="nameDisplay"></span>
+<span class="timer" id="timer">60:00</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="small" id="progressText">
+0 of 35 questions answered
+</div>
+</div>
+
+<div class="layout">
+
+<div class="card">
+
+<div class="question-title" id="section"></div>
+<div class="question-number" id="questionNumber"></div>
+
+<div id="passage"></div>
+
+<div class="question" id="questionText"></div>
+
+<div id="answers"></div>
+
+<div class="controls">
+<button class="secondary" id="prevBtn" onclick="move(-1)">← Previous</button>
+<button class="primary" id="nextBtn" onclick="move(1)">Next →</button>
+</div>
+
+</div>
+
+<div class="card">
+<b>QUESTION NAVIGATOR</b>
+<div class="nav-grid" id="navigator"></div>
+
+<hr>
+
+<div class="small">
+🟩 Answered<br>
+🟦 Current question<br>
+⬜ Not answered
+</div>
+
+<br>
+
+<button class="danger" style="width:100%"
+onclick="confirmSubmit()">
+SUBMIT TEST
+</button>
+</div>
+
+</div>
+</div>
+
+<!-- HALAMAN HASIL -->
+
+<div class="card hidden" id="result">
+<h2>EXAM COMPLETED!</h2>
+<p id="resultName"></p>
+
+<div class="score" id="score"></div>
+<h3 id="grade"></h3>
+<p id="summary"></p>
+</div>
+
+<!-- PEMBAHASAN -->
+
+<div class="card hidden" id="review">
+<h2>ANSWER REVIEW & PEMBAHASAN</h2>
+<p class="small">
+Periksa kembali jawaban dan pelajari penjelasan setiap soal.
+</p>
+<div id="reviewContent"></div>
+
+<br>
+<button class="primary" onclick="window.print()">
+PRINT RESULT & PEMBAHASAN
+</button>
+</div>
+
+</div>
+
+<script>
+
+// ===================================
+// BANK SOAL PILIHAN GANDA
+// ===================================
+
+const pg=[
+
+{q:"“Daun-daun kelapa itu melambai-lambai tertiup angin pantai.” Kalimat tersebut menggunakan majas ....",o:["metafora","personifikasi","hiperbola","asosiasi"],k:1,ex:"Personifikasi adalah majas yang menggambarkan benda mati seolah-olah dapat bertingkah seperti manusia."},
+
+{q:"“Suara tangisan adik menggelegar hingga membelah langit.” Jenis majas pada kalimat di atas adalah ....",o:["hiperbola","metafora","personifikasi","perbandingan"],k:0,ex:"Hiperbola adalah majas yang menggunakan ungkapan berlebihan."},
+
+{q:"“Raja siang mulai bersinar terang di pagi hari.” Kata raja siang (artinya matahari) pada kalimat di atas termasuk majas ....",o:["personifikasi","hiperbola","metafora","sindiran"],k:2,ex:"Metafora adalah majas perbandingan langsung. Raja siang merupakan sebutan kiasan untuk matahari."},
+
+{q:"“Alarm di kamarku berteriak membangunkanku setiap pagi.” Majas yang digunakan dalam kalimat tersebut adalah ....",o:["metafora","hiperbola","personifikasi","ironi"],k:2,ex:"Alarm digambarkan dapat berteriak seperti manusia. Ini adalah personifikasi."},
+
+{q:"Contoh kalimat yang menggunakan majas hiperbola (melebih-lebihkan) adalah ....",o:["Bunga mawar di taman tersenyum menyambut pagi.","Tubuhnya kurus kering tinggal tulang berbalut kulit.","Rina adalah bintang kelas di sekolah kami.","Ombak laut berkejar-kejaran menuju pantai."],k:1,ex:"Kurus hingga tinggal tulang berbalut kulit merupakan ungkapan yang dilebih-lebihkan."},
+
+{q:"Contoh kalimat yang menggunakan majas metafora adalah ....",o:["Hujan turun sangat deras membasahi bumi.","Pena itu menari-nari di atas buku tulis.","Dodi dijuluki kutu buku karena sangat rajin membaca.","Air matanya mengalir menganak sungai."],k:2,ex:"Kutu buku adalah ungkapan kiasan untuk orang yang gemar membaca."},
+
+{q:"Kalimat di bawah ini yang menggunakan majas personifikasi adalah ....",o:["Angin malam berbisik lembut di telingaku.","Harga cabai sekarang meroket tinggi sampai ke langit.","Dewi malam menerangi jalanan yang gelap gulita.","Ayah membanting tulang demi keluarga."],k:0,ex:"Angin digambarkan dapat berbisik seperti manusia."},
+
+{q:"Ide pokok paragraf tersebut terdapat pada kalimat nomor ....",o:["(1)","(2)","(3)","(4)"],k:0,passage:1,ex:"Ide pokok terdapat pada kalimat pertama, yaitu bersepeda merupakan olahraga yang menyehatkan tubuh."},
+
+{q:"Salah satu ide pendukung dalam paragraf di atas adalah ....",o:["Bersepeda adalah olahraga yang mahal.","Bersepeda membuat otot kaki menjadi lebih kuat.","Semua anak wajib memiliki sepeda baru.","Bersepeda hanya boleh dilakukan di pagi hari."],k:1,passage:1,ex:"Kalimat kedua menjelaskan manfaat bersepeda, yaitu membuat otot kaki menjadi lebih kuat."},
+
+{q:"Ide pokok dari paragraf di atas adalah ....",o:["cara mendaur ulang sampah plastik","penyebab terjadinya banjir di sungai","sampah plastik sangat berbahaya bagi lingkungan","jenis-jenis kantong plastik"],k:2,passage:2,ex:"Ide pokok paragraf adalah sampah plastik sangat berbahaya bagi lingkungan."},
+
+{q:"Berikut ini yang bukan merupakan ide pendukung dari paragraf di atas adalah ....",o:["Sampah plastik sulit membusuk di tanah.","Sampah plastik di sungai dapat menyebabkan banjir.","Sampah plastik bisa dijual dengan harga sangat mahal.","Kita harus mengurangi penggunaan kantong plastik."],k:2,passage:2,ex:"Paragraf tidak membahas harga jual sampah plastik."},
+
+{q:"“Meskipun menjadi juara kelas, Siti tetap rendah hati kepada teman-temannya.” Arti ungkapan (idiom) rendah hati adalah ....",o:["tidak sombong","mudah sedih","pemalu","suka menolong"],k:0,ex:"Rendah hati berarti tidak sombong."},
+
+{q:"“Ayah selalu banting tulang bekerja untuk membiayai sekolahku.” Makna ungkapan banting tulang adalah ....",o:["berolahraga keras","bekerja keras","sering sakit","mudah menyerah"],k:1,ex:"Banting tulang berarti bekerja keras."},
+
+{q:"“Paman pulang dari Bandung membawa banyak buah tangan.” Kata buah tangan artinya ....",o:["buah-buahan segar","kerajinan tangan","oleh-oleh","mainan anak"],k:2,ex:"Buah tangan adalah oleh-oleh yang dibawa dari suatu tempat."},
+
+{q:"“Siswa kelas 5 melakukan kegiatan reboisasi di bukit yang gundul.” Arti kosakata reboisasi adalah ....",o:["penebangan pohon di hutan","penanaman kembali hutan yang gundul","penyiraman tanaman di taman","pembersihan sampah di sungai"],k:1,ex:"Reboisasi adalah penanaman kembali hutan yang gundul."},
+
+{q:"“Petani membuat saluran irigasi agar sawah tidak kekeringan.” Makna kata irigasi adalah ....",o:["pengairan sawah","pemupukan padi","pembasmian hama","pemanenan hasil kebun"],k:0,ex:"Irigasi adalah pengaturan atau pengairan lahan pertanian."},
+
+{q:"Manakah kalimat di bawah ini yang menggunakan kata bermakna denotasi (makna sebenarnya)?",o:["Adik memetik bunga mawar di halaman rumah.","Lani menjadi bunga desa karena wajahnya yang cantik.","Kakak adalah tangan kanan ayah di toko.","Pencuri itu akhirnya dibawa ke meja hijau."],k:0,ex:"Denotasi adalah makna sebenarnya. Bunga mawar pada kalimat pertama berarti bunga yang sesungguhnya."},
+
+{q:"Kalimat berikut yang memiliki kata bermakna konotasi (makna kiasan) adalah ....",o:["Ibu membeli kambing hitam untuk acara syukuran.","Andi sering dijadikan kambing hitam saat temannya berbuat salah.","Kucing itu tidur di atas kursi kayu.","Adik makan buah apel yang manis."],k:1,ex:"Kambing hitam pada kalimat ini berarti orang yang disalahkan, bukan hewan."},
+
+{q:"Perhatikan dua kalimat berikut! (1) Tangan kanan Budi sakit karena terjatuh dari sepeda. (2) Pak RT mempercayakan tugas itu kepada tangan kanannya. Pernyataan yang benar adalah ....",o:["Kalimat (1) bermakna konotasi, kalimat (2) bermakna denotasi.","Kalimat (1) bermakna denotasi, kalimat (2) bermakna konotasi.","Kedua kalimat bermakna denotasi.","Kedua kalimat bermakna konotasi."],k:1,ex:"Tangan kanan pada kalimat pertama berarti bagian tubuh (denotasi). Pada kalimat kedua berarti orang kepercayaan (konotasi)."},
+
+{q:"Teks yang berisi langkah-langkah atau cara membuat sesuatu secara berurutan disebut ....",o:["teks cerita","teks prosedur","teks pantun","teks pengumuman"],k:1,ex:"Teks prosedur berisi urutan langkah untuk melakukan atau membuat sesuatu."},
+
+{q:"Perhatikan langkah membuat teh manis berikut! (1) Masukkan gula pasir dan teh celup ke dalam gelas. (2) Aduk hingga gula larut dan air berubah warna. (3) Siapkan gelas dan air panas. (4) Tuangkan air panas ke dalam gelas. Urutan langkah membuat teh manis yang benar adalah ....",o:["(3) - (1) - (4) - (2)","(3) - (4) - (1) - (2)","(1) - (3) - (4) - (2)","(1) - (2) - (3) - (4)"],k:0,ex:"Urutan yang tepat: siapkan gelas, masukkan gula dan teh, tuangkan air panas, lalu aduk."},
+
+{q:"Kata kerja yang sering dipakai pada langkah-langkah teks prosedur adalah kata perintah, seperti ....",o:["melihat, mendengar, membaca","potonglah, masukkan, aduklah","berlari, melompat, tidur","indah, cantik, bersih"],k:1,ex:"Teks prosedur menggunakan kata kerja perintah seperti potonglah, masukkan, dan aduklah."},
+
+{q:"Bagian awal teks prosedur yang berisi daftar benda atau makanan yang diperlukan disebut ....",o:["tujuan","langkah-langkah","alat dan bahan","penutup"],k:2,ex:"Alat dan bahan berisi semua perlengkapan yang dibutuhkan."},
+
+{q:"Perhatikan penggalan surat berikut! “Halo, Raka! Apa kabar? Semoga kamu dan keluarga di Surabaya selalu sehat, ya.” Penggalan surat pribadi tersebut adalah bagian ....",o:["alamat surat","salam dan kalimat pembuka","isi surat","penutup surat"],k:1,ex:"Kalimat tersebut merupakan salam dan kalimat pembuka surat pribadi."},
+
+{q:"Bahasa yang digunakan dalam surat pribadi kepada teman atau sahabat sebaiknya ....",o:["sangat kaku dan resmi","sopan, santai, dan akrab","menggunakan bahasa asing","singkat seperti telegram"],k:1,ex:"Surat pribadi menggunakan bahasa yang sopan, santai, dan akrab."},
+
+{q:"“Sekian dulu surat dariku, ya. Kutunggu balasan darimu. Sampai jumpa!” Bagian surat pribadi di atas disebut ....",o:["kepala surat","pembuka surat","isi surat","penutup surat"],k:3,ex:"Kalimat tersebut merupakan bagian penutup surat pribadi."},
+
+{q:"Orang yang mengajukan pertanyaan saat kegiatan wawancara disebut ....",o:["narasumber","pewawancara","pembaca berita","penulis"],k:1,ex:"Pewawancara adalah orang yang mengajukan pertanyaan."},
+
+{q:"Orang yang memberikan informasi atau menjawab pertanyaan saat wawancara disebut ....",o:["narasumber","pewawancara","penonton","ketua kelas"],k:0,ex:"Narasumber adalah orang yang memberikan informasi atau jawaban."},
+
+{q:"Hal pertama yang harus disiapkan sebelum melakukan wawancara adalah ....",o:["menulis laporan hasil wawancara","menentukan tema dan membuat daftar pertanyaan","berpamitan kepada narasumber","merekam suara narasumber"],k:1,ex:"Sebelum wawancara, tentukan tema dan siapkan daftar pertanyaan."},
+
+{q:"Berikut ini yang tidak termasuk dalam laporan hasil wawancara adalah ....",o:["nama narasumber dan pewawancara","waktu dan tempat wawancara","daftar makanan kesukaan pewawancara","daftar pertanyaan dan jawaban narasumber"],k:2,ex:"Daftar makanan kesukaan pewawancara bukan bagian laporan hasil wawancara."}
+
+];
+
+// ===================================
+// BANK SOAL ISIAN
+// ===================================
+
+const isian=[
+
+{q:"Majas yang mengumpamakan benda mati seolah-olah dapat bertingkah laku seperti manusia disebut majas ...",a:["personifikasi"],ex:"Personifikasi adalah majas yang memberikan sifat manusia kepada benda mati."},
+
+{q:"Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut ...",a:["ide pokok"],ex:"Ide pokok adalah gagasan utama dalam paragraf."},
+
+{q:"“Ani anak yang ringan tangan, ia selalu membantu ibu menyapu rumah.” Arti ungkapan ringan tangan adalah ...",a:["suka menolong"],ex:"Dalam kalimat ini, ringan tangan berarti suka membantu atau menolong."},
+
+{q:"Makna kata yang sesuai dengan arti sebenarnya dan tidak mengandung kiasan disebut makna ...",a:["denotasi"],ex:"Denotasi adalah makna kata yang sebenarnya."},
+
+{q:"Orang yang memberikan informasi atau menjawab pertanyaan saat kegiatan wawancara disebut ...",a:["narasumber"],ex:"Narasumber adalah orang yang memberikan informasi dalam wawancara."}
+
+];
+
+// ===================================
+// BAHAN BACAAN
+// ===================================
+
+const passages={
+1:{
+ title:"Bacaan untuk soal nomor 8 dan 9",
+ text:"(1) Bersepeda adalah olahraga yang sangat menyehatkan tubuh. (2) Dengan bersepeda secara rutin, otot kaki menjadi lebih kuat. (3) Selain itu, bersepeda juga membuat hati menjadi senang. (4) Oleh karena itu, banyak anak suka bersepeda di sore hari."
+},
+2:{
+ title:"Bacaan untuk soal nomor 10 dan 11",
+ text:"Sampah plastik sangat berbahaya bagi lingkungan. Sampah plastik sulit membusuk di dalam tanah. Jika dibuang ke sungai, sampah plastik dapat menyumbat aliran air dan menyebabkan banjir. Kita harus mengurangi penggunaan kantong plastik."
+}
+};
+
+// ===================================
+// GABUNGKAN SOAL
+// ===================================
+
+const questions=[
+ ...pg.map((q,i)=>({...q,type:"pg",originalIndex:i})),
+ ...isian.map((q,i)=>({...q,type:"isian",originalIndex:i}))
+];
+
+let answers=Array(questions.length).fill("");
+let current=0;
+let time=3600;
+let timerInterval;
+let finished=false;
+let student="";
+let studentClass="";
+
+// ===================================
+// MULAI UJIAN
+// ===================================
+
+function startTest(){
+
+ student=document.getElementById("studentName").value.trim();
+ studentClass=document.getElementById("studentClass").value.trim();
+
+ if(!student){
+  alert("Silakan isi nama siswa terlebih dahulu!");
+  return;
+ }
+
+ if(!studentClass){
+  alert("Silakan isi kelas terlebih dahulu!");
+  return;
+ }
+
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("exam").classList.remove("hidden");
+
+ document.getElementById("nameDisplay").textContent=
+ "Nama: "+student+" | Kelas: "+studentClass;
+
+ createNavigator();
+ renderQuestion();
+
+ timerInterval=setInterval(()=>{
+  if(finished)return;
+
+  time--;
+  updateTimer();
+
+  if(time<=0){
+   clearInterval(timerInterval);
+   submitTest();
+  }
+ },1000);
+}
+
+// ===================================
+// TIMER
+// ===================================
+
+function updateTimer(){
+
+ let m=Math.floor(time/60);
+ let s=time%60;
+
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
+
+ if(time<=300){
+  document.getElementById("timer").style.color="#dc2626";
+ }
+}
+
+// ===================================
+// NAVIGATOR
+// ===================================
+
+function createNavigator(){
+
+ let nav=document.getElementById("navigator");
+ nav.innerHTML="";
+
+ questions.forEach((q,i)=>{
+
+  let b=document.createElement("button");
+  b.textContent=i+1;
+
+  b.onclick=()=>{
+   current=i;
+   renderQuestion();
+  };
+
+  nav.appendChild(b);
+ });
+}
+
+// ===================================
+// TAMPILKAN SOAL
+// ===================================
+
+function renderQuestion(){
+
+ let q=questions[current];
+
+ document.getElementById("section").textContent=
+ q.type==="pg"
+ ?"BAGIAN I – PILIHAN GANDA"
+ :"BAGIAN II – ISIAN SINGKAT";
+
+ document.getElementById("questionNumber").textContent=
+ "Question "+(current+1)+" of "+questions.length;
+
+ document.getElementById("questionText").textContent=
+ q.type==="pg"
+ ?"Soal "+(q.originalIndex+1)+". "+q.q
+ :"Isian "+(q.originalIndex+1)+". "+q.q;
+
+ let passage=document.getElementById("passage");
+ passage.innerHTML="";
+
+ if(q.passage && passages[q.passage]){
+  let p=passages[q.passage];
+
+  passage.innerHTML=`
+   <div class="passage">
+    <b>${p.title}</b>
+    <p>${p.text}</p>
+   </div>`;
+ }
+
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+
+ if(q.type==="pg"){
+
+  q.o.forEach((opt,i)=>{
+
+   let label=document.createElement("label");
+   label.className="option";
+
+   let radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="answer";
+   radio.value=i;
+   radio.checked=answers[current]===String(i);
+
+   radio.onchange=()=>{
+    answers[current]=String(i);
+    updateNavigator();
+   };
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(
+    String.fromCharCode(65+i)+". "+opt
+   ));
+
+   area.appendChild(label);
+  });
+
+ }else{
+
+  let input=document.createElement("input");
+  input.type="text";
+  input.className="answer-input";
+  input.placeholder="Tulis jawabanmu di sini...";
+  input.value=answers[current];
+
+  input.oninput=()=>{
+   answers[current]=input.value;
+   updateNavigator();
+  };
+
+  area.appendChild(input);
+ }
+
+ document.getElementById("prevBtn").disabled=current===0;
+
+ document.getElementById("nextBtn").textContent=
+ current===questions.length-1
+ ?"Finish →"
+ :"Next →";
+
+ updateNavigator();
+}
+
+// ===================================
+// PINDAH SOAL
+// ===================================
+
+function move(direction){
+
+ if(current===questions.length-1 && direction===1){
+  confirmSubmit();
+  return;
+ }
+
+ current+=direction;
+ renderQuestion();
+}
+
+// ===================================
+// STATUS SOAL
+// ===================================
+
+function updateNavigator(){
+
+ let nav=document.getElementById("navigator").children;
+ let count=0;
+
+ questions.forEach((q,i)=>{
+
+  let answered=String(answers[i]).trim()!=="";
+
+  nav[i].className="";
+
+  if(answered){
+   nav[i].classList.add("answered");
+   count++;
+  }
+
+  if(i===current){
+   nav[i].classList.add("active");
+  }
+ });
+
+ document.getElementById("progressText").textContent=
+ count+" of "+questions.length+" questions answered";
+
+ document.getElementById("progressBar").style.width=
+ (count/questions.length*100)+"%";
+}
+
+// ===================================
+// KONFIRMASI SUBMIT
+// ===================================
+
+function confirmSubmit(){
+
+ let unanswered=answers.filter(a=>
+ String(a).trim()===""
+ ).length;
+
+ let msg="Apakah kamu yakin ingin mengumpulkan ujian?";
+
+ if(unanswered>0){
+  msg+="\nMasih ada "+unanswered+" soal yang belum dijawab.";
+ }
+
+ if(confirm(msg)){
+  submitTest();
+ }
+}
+
+// ===================================
+// CEK JAWABAN
+// ===================================
+
+function normalize(s){
+ return String(s)
+ .toLowerCase()
+ .replace(/[^a-z0-9]/g,"")
+ .trim();
+}
+
+function checkAnswer(q,userAnswer){
+
+ if(q.type==="pg"){
+  return userAnswer===String(q.k);
+ }
+
+ let value=normalize(userAnswer);
+
+ return q.a.some(a=>normalize(a)===value);
+}
+
+// ===================================
+// SUBMIT DAN HITUNG NILAI
+// ===================================
+
+function submitTest(){
+
+ if(finished)return;
+
+ finished=true;
+ clearInterval(timerInterval);
+
+ let benarPG=0;
+ let benarIsian=0;
+
+ questions.forEach((q,i)=>{
+
+  if(checkAnswer(q,answers[i])){
+   if(q.type==="pg")benarPG++;
+   else benarIsian++;
+  }
+ });
+
+ let total=benarPG+benarIsian;
+ let score=Math.round(total/questions.length*100);
+
+ document.getElementById("exam").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("resultName").textContent=
+ "Nama: "+student+" | Kelas: "+studentClass;
+
+ document.getElementById("score").textContent=score;
+
+ document.getElementById("grade").textContent=
+ score>=90?"Excellent Work! 🌟":
+ score>=80?"Very Good! 👏":
+ score>=70?"Good Job! 👍":
+ score>=60?"Keep Practising!":
+ "Keep Learning! 💪";
+
+ document.getElementById("summary").textContent=
+ "Pilihan Ganda: "+benarPG+"/30 | "+
+ "Isian: "+benarIsian+"/5 | "+
+ "Total Benar: "+total+"/35";
+
+ // PEMBAHASAN LANGSUNG DITAMPILKAN
+ showReview();
+
+ window.scrollTo(0,0);
+}
+
+// ===================================
+// PEMBAHASAN SELURUH SOAL
+// ===================================
+
+function showReview(){
+
+ document.getElementById("review").classList.remove("hidden");
+
+ let html="<h3>BAGIAN I – PEMBAHASAN PILIHAN GANDA</h3>";
+
+ pg.forEach((s,i)=>{
+
+  let ok=answers[i]===String(s.k);
+
+  let userAnswer=answers[i]===""
+   ?"Tidak dijawab"
+   :String.fromCharCode(65+Number(answers[i]))+
+    ". "+s.o[Number(answers[i])];
+
+  let correctAnswer=
+   String.fromCharCode(65+s.k)+". "+s.o[s.k];
+
+  html+=`
+  <div class="review-item">
+   <b>Soal ${i+1}</b><br>
+   ${s.q}<br>
+
+   <span class="${ok?"correct":"wrong"}">
+    ${ok?"✓ BENAR":"✗ SALAH"}
+   </span>
+
+   <br>Jawaban kamu: ${userAnswer}
+   <br>Jawaban benar: <b>${correctAnswer}</b>
+
+   <br><span class="small">
+    Pembahasan: ${s.ex}
+   </span>
+  </div>`;
+ });
+
+ html+="<h3>BAGIAN II – PEMBAHASAN ISIAN</h3>";
+
+ isian.forEach((s,i)=>{
+
+  let qIndex=pg.length+i;
+  let value=answers[qIndex];
+  let ok=checkAnswer(questions[qIndex],value);
+
+  html+=`
+  <div class="review-item">
+   <b>Isian ${i+1}</b><br>
+   ${s.q}<br>
+
+   <span class="${ok?"correct":"wrong"}">
+    ${ok?"✓ BENAR":"✗ SALAH"}
+   </span>
+
+   <br>Jawaban kamu:
+   ${value||"Tidak dijawab"}
+
+   <br>Jawaban benar:
+   <b>${s.a[0]}</b>
+
+   <br><span class="small">
+    Pembahasan: ${s.ex}
+   </span>
+  </div>`;
+ });
+
+ document.getElementById("reviewContent").innerHTML=html;
+}
+
+</script>
+</body>
+</html>
